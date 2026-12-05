@@ -6,4 +6,5 @@ numpy
 pandas
 polars==1.36.1
 pyyaml
+requests
 geopy==2.4.1
