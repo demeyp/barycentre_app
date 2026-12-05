@@ -1,0 +1,60 @@
+objective_function: functional # max, mean, deviation (people tend to have the same travel time) or functional
+obj_weights:  # Used if objective_function == functional
+  deviation: 0.2 # Weight (non-dimensional)
+  mean: 0.8   # Weight (non-dimensional)
+  bar_density: 5  # in minutes: how long are you ready to search a nice place 
+
+
+people: # List of coordinates [lat, lon] or string address
+
+
+
+candidate_bars:
+  "Les Sans-Culottes": [48.85380113967541, 2.3730177362434692]
+  "Le Nouvel Institut": [48.84942258166836, 2.355559702041601]
+  "Crescendo": [48.84437774097783, 2.323028480204404]
+  "La Gare Le Gore": [48.89539847838574, 2.38151379554881]
+
+
+bonus_found_bar_percent: 0.5 # reduce by x*100% the time to find a bar in the area. 
+#====================================================================
+# If you change one of the parameters below, set recompute_graph = True
+
+recompute_graph: False
+
+# Special costs (that can stand for higher exit times in these stations when you have to meet your friends):
+add_weights_stations:
+  "Châtelet": 3
+  "Les Halles": 3
+  "Châtelet les Halles": 3
+  "Montparnasse - Bienvenue": 3
+
+
+hours_bounds: ["17:00:00", "19:00:00"] # Span two hours at least, otherwise could remove some stops at line ends
+
+week_day: "Friday"  # empty/None for no filtering on this
+calendar_day: #"20260106"  # Format AAAAMMJJ
+
+# Distances, used when computing graph
+walking_radius_km: 1  # Used for clustering
+walking_speed_kmh: 4 
+walking_radius_bar_clustering_km: 0.5 
+
+ticket_to_train_minute: 4 # Additional time between entrance of station and moment when you go into the train. Account for waiting on the platform
+train_to_exit_minute: 1 # Additional time between moment when you leave the train and station's exit
+
+
+
+
+add_candidate_stops:
+  "Place de la Contrescarpe": [48.844622599898464, 2.349614315888891]
+  "Panthéon": [48.846366145958584, 2.3462423571200666]
+  "Place de la Sorbonne": [48.8487609977254, 2.342350534898396]
+  "Ulm": [48.842068750056015, 2.344721985729415]
+
+
+overlay_opacity: 0.05
+fade_km: 3
+power_interpolation: 0.5
+grid_resolution: 200
+    
